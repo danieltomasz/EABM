@@ -1,0 +1,40 @@
+# Build with `make pdf` (see Makefile)
+project:
+  output-dir: _pdf
+
+# Library warnings include long local paths
+execute:
+  warning: false
+
+format:
+  pdf:
+    documentclass: scrbook
+    pdf-engine: lualatex
+    geometry: margin=2.5cm
+    toc: true
+    number-sections: true
+    colorlinks: true
+    # The default fonts lack Greek and box-drawing characters used in code outputs
+    monofont: DejaVuSansMono.ttf
+    monofontoptions: Scale=0.75
+    mainfontfallback:
+      - "DejaVuSans.ttf:"
+    filters:
+      - scripts/pdf.lua
+      # Again at the end, when video shortcodes have become links
+      - path: scripts/pdf.lua
+        at: post-quarto
+    include-in-header:
+      text: |
+        % Wrap long lines in code and in code outputs
+        \usepackage{fvextra}
+        \fvset{breaklines=true,breakanywhere=true}
+        \AtBeginDocument{\RecustomVerbatimEnvironment{verbatim}{Verbatim}{}}
+        % Make wide data frames fit
+        \usepackage{etoolbox}
+        \AtBeginEnvironment{longtable}{\scriptsize\setlength{\tabcolsep}{3pt}}
+        % Cover page. After changing cover.svg: rsvg-convert -f pdf cover.svg -o cover.pdf
+        \usepackage{pdfpages}
+        \definecolor{coverbg}{HTML}{F5F1EA}
+        \AddToHook{begindocument/end}{%
+          \pagecolor{coverbg}\includepdf{cover.pdf}\nopagecolor\cleardoublepage}
