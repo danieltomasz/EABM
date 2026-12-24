@@ -1,0 +1,41 @@
+# Build with `make typst` (see Makefile). Needs Quarto >= 1.9
+project:
+  output-dir: _typst
+
+brand: typst-brand.yml
+
+# Library warnings include long local paths
+execute:
+  warning: false
+
+format:
+  typst:
+    papersize: a4
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    # Typst's own bibliography fails on any duplicated or missing key
+    citeproc: true
+    link-citations: true
+    filters:
+      - scripts/pdf.lua
+      # Again at the end, when video shortcodes have become links
+      - path: scripts/pdf.lua
+        at: post-quarto
+    include-in-header:
+      text: |
+        #page(margin: 0pt, fill: rgb("#f5f1ea"), align(center + horizon, image("cover.pdf", height: 100%)))
+        // Make wide data frames fit
+        #show table: set text(size: 7pt)
+        #set table(inset: (x: 3pt, y: 5pt))
+        // Smaller, left-aligned code and code outputs
+        #let skylighting = Skylighting
+        #let Skylighting(..args) = {
+          set text(size: 9pt)
+          set par(justify: false)
+          skylighting(..args)
+        }
+    include-before-body:
+      text: |
+        // Color references to figures, sections and chapters like the other links
+        #show ref: set text(fill: brand-color.primary)

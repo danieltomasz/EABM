@@ -10,6 +10,8 @@ format:
   pdf:
     documentclass: scrbook
     pdf-engine: lualatex
+    # Greek letters in captions make LaTeX ask for reruns forever; 3 are enough
+    latex-max-runs: 3
     geometry: margin=2.5cm
     toc: true
     number-sections: true

@@ -1,0 +1,3 @@
+# Accent color of the Typst PDF, taken from the cover
+color:
+  primary: "#2a7f86"
